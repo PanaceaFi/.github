@@ -92,6 +92,17 @@ archive candidate - confirm with owner).
   templates propagate posture to every repo scaffolded from them, so
   they carry the baseline's documentation stanza.
 
+**Mirror-repo variant** (added 2026-07-21, learned on
+`agent-workspace-template`): a repo that is a READ-ONLY MIRROR of a
+source-of-truth repo elsewhere keeps the Class T ruleset but adds a
+Repository-admin bypass actor (`bypass_mode: always`) so the sync
+process can push directly; PRs are NOT opened on the mirror (mirror-side
+merge commits diverge its history from the source - the 2026-07-21
+reconciliation is the case study). Divergence reconciliation: merge the
+mirror history into the source (pure history join), then fast-forward -
+never force-push. Sync procedure of record: the template repo's
+`.pi/prompts/sync-mirror.md`.
+
 ### Archived (read-only; no posture requirements)
 
 `pan-snowflake-mcp-app` (legacy MCP server; was the org's only
